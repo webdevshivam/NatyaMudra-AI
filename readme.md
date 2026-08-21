@@ -1,99 +1,82 @@
-# Bharatanatyam Mudra Recognition System
+# NatyaMudra AI
 
-## Overview
+NatyaMudra AI is a web-based college project foundation for recognizing hand mudras used in
+Bharatiya Natya and Indian classical dance forms.
 
-The **Bharatanatyam Mudra Recognition System** is an AI-based web application designed to recognize hand gestures (mudras) used in Bharatanatyam dance through a live webcam.
+## Problem Statement
 
-The system uses **MediaPipe's pre-trained hand landmark and gesture recognition models** to detect hand movements and extract **21 hand landmarks** in real time. These landmarks are processed using custom recognition logic to identify selected Bharatanatyam mudras.
+Indian classical dance mudras are expressive, precise hand gestures. Learners need a browser-based
+practice tool that can eventually observe hand posture through a webcam and identify selected mudras
+with clear feedback.
 
-The first version of the project focuses on building a functional prototype that can recognize a small set of mudras without training a new machine learning model.
+## Project Objective
 
-## Features
-
-- Real-time hand detection using webcam
-- Detection of 21 hand landmarks
-- Gesture recognition using MediaPipe
-- Custom logic for Bharatanatyam mudra recognition
-- Display of detected mudra name
-- Confidence score for recognition
-- Support for single-hand and future two-hand mudras
-
-## Initial Supported Mudras
-
-The first prototype aims to recognize:
-
-- Pataka
-- Mushti
-- Tripataka
-- Anjali
-- Mayura
-
-> The initial version may support a limited number of mudras and will be improved in future iterations.
+Build an Angular application that can later access the webcam, use MediaPipe as the hand-tracking and
+computer-vision foundation, extract hand landmarks, and apply a Bharatiya Natya-specific recognition
+layer created in this project.
 
 ## Technology Stack
 
-- **Frontend:** Angular
-- **Language:** TypeScript
-- **Hand Tracking:** MediaPipe Tasks Vision
-- **AI Model:** Pre-trained MediaPipe Hand/Gesture Recognizer
-- **Camera Access:** Browser Webcam API
+- Angular 20
+- TypeScript
+- SCSS
+- Angular Material
+- MediaPipe Tasks Vision
+- Browser Web Camera API
+- ESLint
+- Prettier
+- Git
 
-## System Architecture
+## Current Sprint
+
+Sprint 1 focuses on the base setup only:
+
+- Working Angular application shell
+- Routing for `/`, `/home`, `/recognition`, `/mudras`, and `/about`
+- Feature-based folder architecture
+- Angular Material configuration
+- SCSS architecture
+- Initial mudra metadata
+- Recognition-ready service and model boundaries
+
+This sprint does not implement live hand detection, model training, or final mudra recognition.
+
+## Planned Features
+
+- Webcam access through a dedicated camera service
+- MediaPipe hand landmark extraction
+- Landmark processing for selected mudras
+- Recognition result display with mudra name, confidence, and description
+- Expanded mudra library
+- Optional future custom ML model after the rule-based foundation is validated
+
+## Basic Architecture
 
 ```text
-Web Camera
-    ↓
-MediaPipe Pre-trained Model
-    ↓
-Hand Detection
-    ↓
-21 Hand Landmarks
-    ↓
-Mudra Recognition Logic
-    ↓
-Detected Mudra + Confidence Score
+Camera
+   ↓
+Camera Service
+   ↓
+MediaPipe Service
+   ↓
+Hand Landmarks
+   ↓
+Mudra Recognition Service
+   ↓
+Recognition Result
+   ↓
+UI
 ```
 
-## Project Workflow
-
-1. The user opens the application.
-2. The application accesses the device webcam.
-3. MediaPipe detects the user's hand in real time.
-4. The system extracts 21 hand landmark points.
-5. Custom recognition logic analyzes finger positions and hand structure.
-6. The system compares the detected hand configuration with supported mudra patterns.
-7. The recognized mudra and confidence score are displayed on the screen.
-
-## Project Structure
-
-```text
-src/
-├── app/
-│   ├── components/
-│   │   └── mudra-detector/
-│   ├── services/
-│   │   ├── hand-detector.service.ts
-│   │   └── mudra-recognition.service.ts
-│   ├── models/
-│   │   └── hand-landmark.model.ts
-│   └── app.component.ts
-│
-└── assets/
-    └── models/
-```
+The project keeps descriptive mudra data in `src/assets/data/mudras.json`. Recognition algorithms
+belong in the recognition feature services, not in the JSON metadata.
 
 ## Installation
 
-Clone the repository:
+Use Node 20 LTS. If you use nvm:
 
 ```bash
-git clone <repository-url>
-```
-
-Navigate to the project:
-
-```bash
-cd bharatanatyam-mudra-recognition
+nvm use
 ```
 
 Install dependencies:
@@ -102,45 +85,65 @@ Install dependencies:
 npm install
 ```
 
-Install MediaPipe Tasks Vision:
+## Development Commands
+
+Start the development server:
 
 ```bash
-npm install @mediapipe/tasks-vision
+npm start
 ```
 
-Run the application:
+Build the project:
 
 ```bash
-ng serve
+npm run build
 ```
 
-Open the application in your browser:
+Run linting:
+
+```bash
+npm run lint
+```
+
+Check formatting:
+
+```bash
+npm run format:check
+```
+
+Run unit tests:
+
+```bash
+npm test
+```
+
+## Folder Overview
 
 ```text
-http://localhost:4200
+src/app/core         Application-wide services, models, constants, and guards
+src/app/shared       Reusable components, directives, pipes, and shared models
+src/app/features     Home, recognition, mudras, and about feature areas
+src/assets/data      Static mudra metadata
+src/styles           Global SCSS variables, mixins, reset, typography, and components
+docs                 Architecture, requirements, and research notes
 ```
 
-## Current Sprint Goal
+## Image Sources
 
-The goal of the first sprint is to create a working prototype that:
+Sprint 1 uses online reference images from Wikimedia Commons mudra and Bharatanatyam image pages.
+These are visual references only; they are not training data and do not imply that recognition is
+already implemented.
 
-- Accesses the user's webcam
-- Detects hands in real time
-- Extracts hand landmarks
-- Recognizes at least 3–5 basic mudras
-- Displays the detected mudra on the screen
+- https://commons.wikimedia.org/wiki/Category:Mudras_in_Indian_classical_dance
+- https://commons.wikimedia.org/wiki/File:Bharatanatyam_Mudra_12.jpg
+- https://commons.wikimedia.org/wiki/Category:Hand_gestures_in_dance
 
-## Future Enhancements
+## Git Strategy
 
-- Support for more Bharatanatyam mudras
-- Two-hand mudra recognition
-- Improved confidence calculation
-- Custom-trained machine learning model
-- Mudra learning and practice mode
-- Performance tracking
-- Gesture correction and feedback
-- Mobile device support
-
-## Note
-
-This project currently uses a **pre-trained MediaPipe model** for hand and gesture detection. Bharatanatyam-specific mudra recognition is implemented using custom logic based on detected hand landmarks. Future versions may include a custom-trained model for more accurate and advanced mudra recognition.
+```text
+main
+  ↓
+develop
+  ↓
+feature/*
+```

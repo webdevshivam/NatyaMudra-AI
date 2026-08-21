@@ -1,0 +1,23 @@
+<mat-toolbar class="app-toolbar">
+  <a class="brand" routerLink="/home" aria-label="NatyaMudra AI home">
+    <span class="brand-mark">N</span>
+    <span>{{ appName }}</span>
+  </a>
+
+  <nav class="nav-links" aria-label="Primary navigation">
+    @for (link of navigationLinks; track link.path) {
+      <a
+        mat-button
+        [routerLink]="link.path"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: link.path === '/home' }"
+      >
+        {{ link.label }}
+      </a>
+    }
+  </nav>
+</mat-toolbar>
+
+<main class="app-shell">
+  <router-outlet></router-outlet>
+</main>
