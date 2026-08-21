@@ -1,0 +1,138 @@
+<div class="photo-analysis-container">
+  <header class="analysis-header">
+    <div class="header-content">
+      <h2 class="analysis-title">Photo Mudra Recognition</h2>
+      <p class="analysis-subtitle">
+        Upload or drop a photo to extract 21 hand landmarks and identify the Bharatanatyam Mudra
+        (Asan / Hand Gesture).
+      </p>
+    </div>
+  </header>
+
+  <!-- Upload / Drop Zone -->
+  @if (!selectedImageUrl) {
+    <div
+      class="upload-dropzone"
+      [class.drag-over]="isDragOver"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)"
+      (click)="triggerFileInput()"
+      role="button"
+      tabindex="0"
+      aria-label="Upload photo for mudra recognition"
+    >
+      <input
+        #fileInput
+        type="file"
+        accept="image/png, image/jpeg, image/webp"
+        class="hidden-file-input"
+        (change)="onFileSelected($event)"
+      />
+      <div class="upload-icon" aria-hidden="true">📷</div>
+      <h3 class="upload-heading">Click or Drag &amp; Drop a photo here</h3>
+      <p class="upload-hint">Supports JPG, PNG, WebP with clear hand gestures</p>
+      <button
+        mat-flat-button
+        color="primary"
+        class="browse-button"
+        (click)="$event.stopPropagation(); triggerFileInput()"
+      >
+        Browse Files
+      </button>
+    </div>
+
+    <!-- Quick Sample Mudra Images -->
+    <div class="samples-section">
+      <p class="samples-heading">Or try a sample Bharatanatyam mudra photo:</p>
+      <div class="samples-grid">
+        @for (sample of sampleImages; track sample.label) {
+          <button mat-stroked-button class="sample-btn" (click)="selectSample(sample)">
+            {{ sample.label }}
+          </button>
+        }
+      </div>
+    </div>
+  } @else {
+    <!-- Image & Landmark Canvas Workspace -->
+    <div class="analysis-workspace">
+      <div class="image-viewport">
+        <img
+          #imageElement
+          [src]="selectedImageUrl"
+          alt="Uploaded hand gesture"
+          class="analyzed-image"
+        />
+        <canvas #canvasElement class="landmark-overlay-canvas"></canvas>
+
+        @if (isAnalyzing) {
+          <div class="analysis-loading-overlay">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Analyzing 21 hand landmarks &amp; detecting mudra...</p>
+          </div>
+        }
+      </div>
+
+      <!-- Action Toolbar -->
+      <div class="workspace-toolbar">
+        <button mat-stroked-button (click)="reset()">Upload Another Photo</button>
+
+        @if (detectedHands.length > 0) {
+          <span class="hands-detected-tag">
+            {{ detectedHands.length }} Hand{{ detectedHands.length > 1 ? 's' : '' }} Tracked (21
+            points)
+          </span>
+        }
+      </div>
+
+      <!-- Error Message -->
+      @if (errorMessage) {
+        <div class="error-banner">
+          <span class="error-icon" aria-hidden="true">⚠️</span>
+          <span>{{ errorMessage }}</span>
+        </div>
+      }
+
+      <!-- Mudra Prediction Result Card -->
+      @if (prediction) {
+        <div class="prediction-card" [class.known]="prediction.category !== 'Unknown'">
+          <div class="card-header">
+            <div class="title-wrap">
+              <span class="kicker">Detected Bharatiya Natya Gesture</span>
+              <h3 class="mudra-name">{{ prediction.displayName || prediction.label }}</h3>
+            </div>
+            <div class="badge-group">
+              @if (prediction.category && prediction.category !== 'Unknown') {
+                <span class="category-chip">{{ prediction.category }} Mudra</span>
+              }
+              <span class="confidence-chip"
+                >{{ (prediction.confidence * 100).toFixed(0) }}% Confidence</span
+              >
+            </div>
+          </div>
+
+          @if (prediction.description) {
+            <p class="mudra-description">{{ prediction.description }}</p>
+          }
+
+          <div class="details-row">
+            <div class="detail-box">
+              <span class="detail-label">Hands Analyzed</span>
+              <strong class="detail-value"
+                >{{ detectedHands.length }} Hand{{ detectedHands.length > 1 ? 's' : '' }}</strong
+              >
+            </div>
+            <div class="detail-box">
+              <span class="detail-label">Landmarks Evaluated</span>
+              <strong class="detail-value">{{ detectedHands.length * 21 }} 3D Points</strong>
+            </div>
+            <div class="detail-box">
+              <span class="detail-label">Classification</span>
+              <strong class="detail-value">{{ prediction.label }}</strong>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

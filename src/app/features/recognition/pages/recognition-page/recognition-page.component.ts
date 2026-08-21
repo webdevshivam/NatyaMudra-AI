@@ -8,11 +8,17 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RecognitionPageComponent {
+  protected activeMode: 'webcam' | 'photo' = 'webcam';
+
   protected readonly pipelineSteps = [
-    'Camera Service',
-    'MediaPipe Service',
-    'Hand Landmarks',
-    'Mudra Recognition Service',
-    'Recognition Result',
+    'Camera / Photo Input',
+    'MediaPipe Hand Landmark Extraction',
+    '21-Point Skeleton Graph Analysis',
+    'Geometric Mudra Recognition Engine',
+    'Bharatanatyam Mudra Classification & Feedback',
   ];
+
+  protected selectMode(mode: 'webcam' | 'photo'): void {
+    this.activeMode = mode;
+  }
 }

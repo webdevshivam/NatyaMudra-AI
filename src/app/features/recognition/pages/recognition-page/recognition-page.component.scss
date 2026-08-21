@@ -1,6 +1,28 @@
+.mode-switcher {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+
+  button {
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+}
+
+.detection-workspace {
+  margin-top: 1.5rem;
+}
+
+.pipeline-section {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
 .pipeline-card {
-  max-width: 760px;
-  margin-top: 2rem;
+  max-width: 880px;
 }
 
 .pipeline-list {
@@ -12,11 +34,11 @@
 }
 
 .recognition-reference {
-  margin: 2rem 0 0;
+  margin: 0;
 }
 
 .recognition-reference app-optimized-image {
-  width: min(100%, 760px);
+  width: min(100%, 880px);
   max-height: 380px;
   border-radius: 0.5rem;
   box-shadow: var(--shadow-soft);

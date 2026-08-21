@@ -1,32 +1,68 @@
 <section class="page recognition-page">
-  <p class="page-kicker">Recognition Feature</p>
-  <h1 class="page-title">Prepared for real-time mudra recognition.</h1>
+  <p class="page-kicker">Bharatiya Natya Computer Vision</p>
+  <h1 class="page-title">Mudra &amp; Hand Recognition</h1>
   <p class="page-summary">
-    This page is the future computer-vision workspace. Sprint 1 keeps the UI and service boundaries
-    ready, while camera access and MediaPipe processing will be added in later increments.
+    Real-time 21-point hand tracking and Bharatanatyam Mudra (Asan / Hand Gesture) identification
+    via live webcam or photo upload.
   </p>
 
-  <mat-card class="info-card pipeline-card">
-    <mat-card-header>
-      <mat-card-title>Future Pipeline</mat-card-title>
-      <mat-card-subtitle>Camera to Bharatiya Natya-specific result</mat-card-subtitle>
-    </mat-card-header>
-    <mat-card-content>
-      <ol class="pipeline-list">
-        @for (step of pipelineSteps; track step) {
-          <li>{{ step }}</li>
-        }
-      </ol>
-    </mat-card-content>
-  </mat-card>
+  <!-- Mode Selector Tabs -->
+  <div class="mode-switcher" role="tablist" aria-label="Recognition input mode">
+    <button
+      mat-flat-button
+      [color]="activeMode === 'webcam' ? 'primary' : undefined"
+      [class.active-mode-btn]="activeMode === 'webcam'"
+      (click)="selectMode('webcam')"
+      role="tab"
+      [attr.aria-selected]="activeMode === 'webcam'"
+    >
+      📹 Live Webcam Mode
+    </button>
+    <button
+      mat-flat-button
+      [color]="activeMode === 'photo' ? 'primary' : undefined"
+      [class.active-mode-btn]="activeMode === 'photo'"
+      (click)="selectMode('photo')"
+      role="tab"
+      [attr.aria-selected]="activeMode === 'photo'"
+    >
+      📷 Upload Photo Mode
+    </button>
+  </div>
 
-  <figure class="recognition-reference">
-    <app-optimized-image
-      src="https://commons.wikimedia.org/wiki/Special:FilePath/Bharatnatym%20Mudra%20%2827%29.jpg?width=960"
-      alt="Indian classical dance hand gesture reference"
-      [width]="960"
-      [height]="640"
-      aspectRatio="5 / 2"
-    ></app-optimized-image>
-  </figure>
+  <div class="detection-workspace">
+    @if (activeMode === 'webcam') {
+      <app-hand-detection></app-hand-detection>
+    } @else {
+      <app-photo-mudra-analysis></app-photo-mudra-analysis>
+    }
+  </div>
+
+  <div class="pipeline-section">
+    <mat-card class="info-card pipeline-card">
+      <mat-card-header>
+        <mat-card-title>Vision Pipeline Architecture</mat-card-title>
+        <mat-card-subtitle
+          >Webcam &rarr; MediaPipe Landmarks &rarr; Future Mudra Classification</mat-card-subtitle
+        >
+      </mat-card-header>
+      <mat-card-content>
+        <ol class="pipeline-list">
+          @for (step of pipelineSteps; track step) {
+            <li>{{ step }}</li>
+          }
+        </ol>
+      </mat-card-content>
+    </mat-card>
+
+    <figure class="recognition-reference">
+      <app-optimized-image
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Bharatnatym%20Mudra%20%2827%29.jpg?width=960"
+        alt="Indian classical dance hand gesture reference"
+        [width]="960"
+        [height]="640"
+        aspectRatio="5 / 2"
+      ></app-optimized-image>
+    </figure>
+  </div>
 </section>

@@ -1,0 +1,161 @@
+<div class="hand-detection-container">
+  <header class="detection-header">
+    <div class="header-content">
+      <h2 class="detection-title">Hand Detection</h2>
+      <p class="detection-subtitle">
+        Real-time 21-point hand landmark tracking powered by MediaPipe Tasks Vision.
+      </p>
+    </div>
+
+    <div class="status-badge-container">
+      <div
+        class="status-badge"
+        [class.status-initializing]="status === 'initializing'"
+        [class.status-active]="status === 'active'"
+        [class.status-no-hand]="status === 'no-hand'"
+        [class.status-hand-detected]="status === 'hand-detected'"
+        [class.status-error]="status === 'error' || status === 'permission-denied'"
+        role="status"
+        aria-live="polite"
+      >
+        <span class="status-dot"></span>
+        <span class="status-text">{{ statusMessage }}</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="detection-stage">
+    <div class="media-viewport">
+      <!-- Live Webcam Feed -->
+      <video
+        #videoElement
+        class="webcam-video"
+        playsinline
+        muted
+        autoplay
+        aria-label="Live webcam video stream"
+      ></video>
+
+      <!-- Overlay Canvas for Hand Landmarks & Connections -->
+      <canvas
+        #canvasElement
+        class="landmark-canvas"
+        aria-label="Hand landmark overlay canvas"
+      ></canvas>
+
+      <!-- Initialization / Loading Overlay -->
+      @if (status === 'initializing') {
+        <div class="stage-overlay loading-overlay">
+          <div class="loading-spinner"></div>
+          <p class="overlay-message">{{ statusMessage }}</p>
+          <span class="overlay-hint">Please allow camera access if prompted by your browser.</span>
+        </div>
+      }
+
+      <!-- Error / Permission Denied Overlay -->
+      @if (status === 'permission-denied' || status === 'error') {
+        <div class="stage-overlay error-overlay">
+          <div class="error-icon" aria-hidden="true">⚠️</div>
+          <h3 class="error-title">
+            {{ status === 'permission-denied' ? 'Camera Permission Denied' : 'Camera Error' }}
+          </h3>
+          <p class="error-description">{{ errorMessage || statusMessage }}</p>
+          <button mat-flat-button color="primary" class="retry-button" (click)="retry()">
+            Retry Camera Access
+          </button>
+        </div>
+      }
+
+      <!-- Camera Paused Overlay -->
+      @if (status === 'idle') {
+        <div class="stage-overlay idle-overlay">
+          <p class="overlay-message">Camera is paused.</p>
+          <button mat-flat-button color="primary" class="retry-button" (click)="toggleCamera()">
+            Resume Camera
+          </button>
+        </div>
+      }
+    </div>
+
+    <!-- Telemetry & Detection Controls Bar -->
+    <div class="detection-toolbar">
+      <div class="controls-group">
+        <button
+          mat-stroked-button
+          class="toggle-camera-btn"
+          (click)="toggleCamera()"
+          [disabled]="status === 'initializing'"
+        >
+          {{ isStreaming ? 'Pause Camera' : 'Start Camera' }}
+        </button>
+
+        @if (status === 'error' || status === 'permission-denied') {
+          <button mat-flat-button color="primary" (click)="retry()">Retry</button>
+        }
+      </div>
+
+      <div class="telemetry-group">
+        @if (isStreaming && detectedHands.length > 0) {
+          <div class="detected-hands-chips">
+            @for (hand of detectedHands; track hand.index) {
+              <div
+                class="hand-chip"
+                [class.left-hand]="hand.handedness === 'Left'"
+                [class.right-hand]="hand.handedness === 'Right'"
+              >
+                <span class="hand-label">{{ hand.handedness }} Hand</span>
+                <span class="hand-confidence">{{ (hand.score * 100).toFixed(0) }}%</span>
+                <span class="landmarks-count">21 pts</span>
+              </div>
+            }
+          </div>
+        } @else if (isStreaming && status === 'no-hand') {
+          <span class="idle-hint">Place one or two hands in front of the camera</span>
+        }
+      </div>
+    </div>
+
+    <!-- Real-time Mudra / Asan Recognition Card -->
+    @if (predictedMudra && isStreaming && detectedHands.length > 0) {
+      <div class="live-mudra-banner" [class.known-mudra]="predictedMudra.category !== 'Unknown'">
+        <div class="mudra-header">
+          <div class="mudra-title-group">
+            <span class="mudra-kicker">Recognized Mudra / Asan</span>
+            <h3 class="mudra-name">{{ predictedMudra.displayName || predictedMudra.label }}</h3>
+          </div>
+          <div class="mudra-tags">
+            @if (predictedMudra.category && predictedMudra.category !== 'Unknown') {
+              <span class="category-tag">{{ predictedMudra.category }}</span>
+            }
+            <span class="confidence-tag"
+              >{{ (predictedMudra.confidence * 100).toFixed(0) }}% Match</span
+            >
+          </div>
+        </div>
+        @if (predictedMudra.description) {
+          <p class="mudra-description">{{ predictedMudra.description }}</p>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Real-time Landmark Info Footer -->
+  <footer class="detection-info">
+    <div class="info-item">
+      <span class="info-label">Max Hands:</span>
+      <span class="info-value">2 hands</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">Landmarks per hand:</span>
+      <span class="info-value">21 3D points</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">Processing Mode:</span>
+      <span class="info-value">Real-time Video</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">Status:</span>
+      <span class="info-value highlight">{{ statusMessage }}</span>
+    </div>
+  </footer>
+</div>

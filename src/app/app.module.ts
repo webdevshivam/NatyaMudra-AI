@@ -14,6 +14,8 @@ import { AppComponent } from './app.component';
 import { AboutPageComponent } from './features/about/pages/about-page/about-page.component';
 import { HomePageComponent } from './features/home/pages/home-page/home-page.component';
 import { MudrasPageComponent } from './features/mudras/pages/mudras-page/mudras-page.component';
+import { HandDetectionComponent } from './features/recognition/components/hand-detection/hand-detection.component';
+import { PhotoMudraAnalysisComponent } from './features/recognition/components/photo-mudra-analysis/photo-mudra-analysis.component';
 import { RecognitionPageComponent } from './features/recognition/pages/recognition-page/recognition-page.component';
 import { OptimizedImageComponent } from './shared/components/optimized-image/optimized-image.component';
 
@@ -22,6 +24,8 @@ import { OptimizedImageComponent } from './shared/components/optimized-image/opt
     AppComponent,
     HomePageComponent,
     RecognitionPageComponent,
+    HandDetectionComponent,
+    PhotoMudraAnalysisComponent,
     MudrasPageComponent,
     AboutPageComponent,
     OptimizedImageComponent,
