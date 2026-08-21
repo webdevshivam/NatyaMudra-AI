@@ -1,0 +1,52 @@
+[
+  {
+    "id": "pataka",
+    "name": "Pataka",
+    "displayName": "Pataka Mudra",
+    "description": "A foundational single-hand mudra often represented with the palm open and fingers extended together.",
+    "category": "Asamyuta",
+    "enabled": true,
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bharatanatyam%20Mudra%2012.jpg?width=640",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bharatanatyam_Mudra_12.jpg"
+  },
+  {
+    "id": "mushti",
+    "name": "Mushti",
+    "displayName": "Mushti Mudra",
+    "description": "A single-hand mudra represented by a closed fist shape.",
+    "category": "Asamyuta",
+    "enabled": true,
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hasthamudra1.JPG?width=640",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hasthamudra1.JPG"
+  },
+  {
+    "id": "tripataka",
+    "name": "Tripataka",
+    "displayName": "Tripataka Mudra",
+    "description": "A single-hand mudra related to Pataka with a distinct ring-finger bend.",
+    "category": "Asamyuta",
+    "enabled": true,
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bharatanatyam%20Mudra%2014.jpg?width=640",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bharatanatyam_Mudra_14.jpg"
+  },
+  {
+    "id": "mayura",
+    "name": "Mayura",
+    "displayName": "Mayura Mudra",
+    "description": "A single-hand mudra commonly associated with the peacock form.",
+    "category": "Asamyuta",
+    "enabled": true,
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hasthamudra10.JPG?width=640",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hasthamudra10.JPG"
+  },
+  {
+    "id": "anjali",
+    "name": "Anjali",
+    "displayName": "Anjali Mudra",
+    "description": "A two-hand mudra commonly used as a respectful salutation gesture.",
+    "category": "Samyuta",
+    "enabled": true,
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bharatanatyam%20Mudra%2002.jpg?width=640",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bharatanatyam_Mudra_02.jpg"
+  }
+]

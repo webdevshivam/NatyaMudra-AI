@@ -1,0 +1,8 @@
+@mixin focus-ring {
+  outline: 3px solid rgb(27 94 122 / 35%);
+  outline-offset: 3px;
+}
+
+@mixin readable-line {
+  line-height: 1.7;
+}

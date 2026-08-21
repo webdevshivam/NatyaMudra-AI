@@ -1,0 +1,35 @@
+<section class="page mudras-page">
+  <p class="page-kicker">Mudra Library</p>
+  <h1 class="page-title">Initial mudra metadata.</h1>
+  <p class="page-summary">
+    This library stores descriptive metadata only. Recognition rules and landmark logic belong in
+    the recognition feature services.
+  </p>
+
+  <div class="section-grid">
+    @for (mudra of mudras$ | async; track mudra.id) {
+      <mat-card class="info-card mudra-card">
+        <app-optimized-image
+          [src]="mudra.imageUrl"
+          [alt]="mudra.displayName + ' reference image'"
+          [width]="640"
+          [height]="480"
+          aspectRatio="4 / 3"
+        ></app-optimized-image>
+        <mat-card-header>
+          <mat-card-title>{{ mudra.displayName }}</mat-card-title>
+          <mat-card-subtitle>{{ mudra.category }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ mudra.description }}</p>
+          <mat-chip-set aria-label="Mudra status">
+            <mat-chip>{{ mudra.enabled ? 'Enabled' : 'Planned' }}</mat-chip>
+          </mat-chip-set>
+          <a class="source-link" [href]="mudra.sourceUrl" target="_blank" rel="noreferrer">
+            Image source
+          </a>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+</section>

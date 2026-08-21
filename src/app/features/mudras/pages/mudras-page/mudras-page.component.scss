@@ -1,0 +1,24 @@
+.mudra-card {
+  overflow: hidden;
+}
+
+.mudra-card app-optimized-image {
+  aspect-ratio: 4 / 3;
+}
+
+.mudra-card p {
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.source-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.source-link:hover {
+  text-decoration: underline;
+}

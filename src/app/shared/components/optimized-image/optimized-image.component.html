@@ -1,0 +1,28 @@
+<div
+  class="image-frame"
+  [style.aspect-ratio]="aspectRatio"
+  [class.is-loaded]="isLoaded"
+  [class.has-error]="hasError"
+>
+  @if (!isLoaded) {
+    <div class="image-placeholder" aria-hidden="true"></div>
+  }
+
+  @if (!hasError) {
+    <img
+      [src]="src"
+      [alt]="alt"
+      [attr.width]="width"
+      [attr.height]="height"
+      [attr.loading]="loading"
+      [attr.fetchpriority]="fetchPriority"
+      decoding="async"
+      (load)="handleLoad()"
+      (error)="handleError()"
+    />
+  } @else {
+    <div class="image-fallback" role="img" [attr.aria-label]="alt">
+      <span>Image unavailable</span>
+    </div>
+  }
+</div>

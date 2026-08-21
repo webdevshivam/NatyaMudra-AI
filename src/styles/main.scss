@@ -1,0 +1,88 @@
+@use '@angular/material' as mat;
+@use './abstracts/variables' as *;
+@use './base/reset';
+@use './base/typography';
+
+html {
+  color-scheme: light;
+  @include mat.theme(
+    (
+      color: mat.$azure-palette,
+      typography: Inter,
+      density: 0,
+    )
+  );
+}
+
+:root {
+  --color-primary: #1b5e7a;
+  --color-primary-dark: #0f3d52;
+  --color-accent: #b04f32;
+  --color-text: #1f2933;
+  --color-text-muted: #5f6c7b;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef6f8;
+  --color-panel: #f8fafc;
+  --color-border: #d8e1e8;
+  --shadow-soft: 0 18px 48px rgb(31 41 51 / 10%);
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: linear-gradient(180deg, #f5fbfc 0%, #ffffff 52%, #f7f2ef 100%);
+  color: var(--color-text);
+}
+
+.page {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: clamp(2rem, 6vw, 4rem);
+}
+
+.page-kicker {
+  margin: 0 0 0.75rem;
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.page-title {
+  max-width: 780px;
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.2rem, 6vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.page-summary {
+  max-width: 720px;
+  margin: 1rem 0 0;
+  color: var(--color-text-muted);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.7;
+}
+
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.info-card {
+  height: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+@media (max-width: $mobile-breakpoint) {
+  .page {
+    width: min(100% - 1rem, 1120px);
+  }
+}

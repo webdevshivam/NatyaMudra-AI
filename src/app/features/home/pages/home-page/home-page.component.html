@@ -1,0 +1,166 @@
+<section class="page home-page">
+  <div class="hero-layout">
+    <div class="hero-copy">
+      <p class="page-kicker">Sprint 1 Foundation</p>
+      <h1 class="page-title">NatyaMudra AI</h1>
+      <p class="page-summary">
+        A polished Angular foundation for recognizing Bharatiya Natya hand mudras through webcam
+        input, MediaPipe hand landmarks, and a future dance-specific recognition layer.
+      </p>
+
+      <div class="home-actions">
+        <a mat-flat-button color="primary" routerLink="/recognition">
+          <mat-icon aria-hidden="true">photo_camera</mat-icon>
+          Recognition Workspace
+        </a>
+        <a mat-stroked-button routerLink="/mudras">View Mudra Library</a>
+      </div>
+    </div>
+
+    <div class="hero-gallery" aria-label="Bharatiya Natya mudra image references">
+      <app-optimized-image
+        class="gallery-primary"
+        [src]="heroImage.src"
+        [alt]="heroImage.alt"
+        [width]="900"
+        [height]="600"
+        aspectRatio="4 / 5"
+        loading="eager"
+        fetchPriority="high"
+      ></app-optimized-image>
+      <app-optimized-image
+        class="gallery-secondary"
+        [src]="secondaryImage.src"
+        [alt]="secondaryImage.alt"
+        [width]="700"
+        [height]="520"
+        aspectRatio="1 / 1"
+      ></app-optimized-image>
+      <app-optimized-image
+        class="gallery-tertiary"
+        [src]="tertiaryImage.src"
+        [alt]="tertiaryImage.alt"
+        [width]="700"
+        [height]="520"
+        aspectRatio="5 / 4"
+      ></app-optimized-image>
+    </div>
+  </div>
+
+  <div class="stats-strip" aria-label="Project foundation summary">
+    @for (stat of projectStats; track stat.label) {
+      <div>
+        <strong>{{ stat.value }}</strong>
+        <span>{{ stat.label }}</span>
+      </div>
+    }
+  </div>
+
+  <section class="foundation-section" aria-labelledby="foundation-title">
+    <div>
+      <p class="page-kicker">Architecture</p>
+      <h2 id="foundation-title">Built cleanly before adding AI complexity.</h2>
+    </div>
+
+    <div class="section-grid">
+      @for (item of foundations; track item.label) {
+        <mat-card class="info-card">
+          <mat-card-content>
+            <mat-icon class="card-icon" aria-hidden="true">check_circle</mat-icon>
+            <h3>{{ item.label }}</h3>
+            <p>{{ item.detail }}</p>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  </section>
+
+  <section class="workflow-section" aria-labelledby="workflow-title">
+    <div class="section-heading">
+      <p class="page-kicker">Recognition Flow</p>
+      <h2 id="workflow-title">From a hand pose to a meaningful result.</h2>
+      <p>
+        The system is being prepared step by step, so every future AI and computer-vision feature
+        has a clear place in the architecture.
+      </p>
+    </div>
+
+    <div class="workflow-list">
+      @for (step of workflowSteps; track step.label) {
+        <article class="workflow-item">
+          <span class="workflow-icon">
+            <mat-icon aria-hidden="true">{{ step.icon }}</mat-icon>
+          </span>
+          <div>
+            <h3>{{ step.label }}</h3>
+            <p>{{ step.detail }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="mudra-preview-section" aria-labelledby="mudra-preview-title">
+    <div class="section-heading">
+      <p class="page-kicker">Starter Library</p>
+      <h2 id="mudra-preview-title">Mudras selected for the first recognition experiments.</h2>
+    </div>
+
+    <div class="mudra-preview-grid">
+      @for (mudra of featuredMudras; track mudra.name) {
+        <article class="mudra-preview">
+          <app-optimized-image
+            [src]="mudra.imageUrl"
+            [alt]="mudra.name + ' mudra reference'"
+            [width]="520"
+            [height]="390"
+            aspectRatio="4 / 3"
+          ></app-optimized-image>
+          <div>
+            <span>{{ mudra.category }}</span>
+            <h3>{{ mudra.name }}</h3>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="sprint-section" aria-labelledby="sprint-title">
+    <div>
+      <p class="page-kicker">Current Sprint</p>
+      <h2 id="sprint-title">What this foundation already gives us.</h2>
+      <p>
+        Sprint 1 intentionally avoids model training. The focus is a stable Angular project that can
+        absorb camera, MediaPipe, and recognition logic without becoming messy.
+      </p>
+    </div>
+
+    <ul class="sprint-list">
+      @for (item of sprintItems; track item) {
+        <li>
+          <mat-icon aria-hidden="true">done</mat-icon>
+          <span>{{ item }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="next-step-section" aria-labelledby="next-step-title">
+    <app-optimized-image
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/Bharatanatyam%20Mudra%2005.jpg?width=900"
+      alt="Bharatanatyam mudra visual reference"
+      [width]="900"
+      [height]="600"
+      aspectRatio="16 / 9"
+    ></app-optimized-image>
+    <div>
+      <p class="page-kicker">Next Build</p>
+      <h2 id="next-step-title">Camera integration comes after the foundation is stable.</h2>
+      <p>
+        The next sprint can introduce webcam permission handling, stream cleanup, and a dedicated
+        preview component inside the recognition feature.
+      </p>
+      <a mat-flat-button color="primary" routerLink="/recognition">Open Recognition Page</a>
+    </div>
+  </section>
+</section>
